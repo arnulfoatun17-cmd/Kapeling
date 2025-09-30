@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kapeling</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif;}
+    body {scroll-behavior: smooth;}
+
+    nav {
+      position: fixed; top:0; left:0; width:100%;
+      background:#3e2723; padding:12px;
+      display:flex; justify-content:center; gap:20px;
+      z-index:1000;
+    }
+    nav a {
+      color:#fff; text-decoration:none; font-weight:bold;
+      padding:8px 12px; border-radius:8px;
+    }
+    nav a:hover {background:#5d4037;}
+
+    section {
+      min-height:100vh; display:none;
+      flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; padding:60px 20px;
+      background-size:cover; background-position:center;
+    }
+    #home {display:flex; background-image:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93'); color:#fff;}
+    #menu {background:#f8f1e7;}
+    #about {background-image:url('https://images.unsplash.com/photo-1510626176961-4b57d4fbad03'); color:#fff;}
+    #contact {background-image:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085'); color:#fff;}
+    #info {background-image:url('https://images.unsplash.com/photo-1523906834658-6e24ef2386f9'); color:#fff;}
+    #ordersummary {background:#f3e5f5;}
+    #finalbill {background:#dcedc8;}
+
+    section h1, section h2, section p {
+      max-width:800px; margin:10px auto;
+    }
+
+    /* Menu Grid */
+    #menu .menu-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:20px; width:100%; max-width:1100px; margin:20px auto;
+    }
+    .menu-card {
+      background:rgba(255,255,255,0.95);
+      padding:20px; border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      text-align:center;
+      transition:transform 0.2s;
+    }
+    .menu-card:hover {transform:translateY(-5px);}
+    .menu-card h4 {margin-bottom:10px; font-size:1.2rem;}
+    .menu-card p {margin-bottom:10px;}
+    .menu-card button {
+      background:#3e2723; color:#fff; border:none;
+      padding:8px 12px; border-radius:8px; cursor:pointer;
+    }
+    .menu-card button:hover {background:#5d4037;}
+
+    /* Order Summary */
+    #ordersummary ul {
+      list-style:none; padding:0; max-width:600px; margin:20px auto;
+    }
+    #ordersummary li {
+      background:#fff; margin:8px 0; padding:12px;
+      border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      text-align:left; display:flex; justify-content:space-between; align-items:center;
+    }
+    .remove-btn {
+      background:#c62828; color:#fff; border:none;
+      padding:6px 12px; border-radius:6px; cursor:pointer;
+    }
+    .remove-btn:hover {background:#8e0000;}
+    #ordersummary button {
+      margin-top:10px; background:#3e2723; color:#fff;
+      border:none; padding:10px 20px; border-radius:8px; cursor:pointer;
+    }
+    #ordersummary button:hover {background:#5d4037;}
+
+    /* Final Bill */
+    #finalbill .bill-box {
+      background:#fff; padding:30px; border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.2);
+      max-width:500px; width:90%;
+    }
+
+    /* Notification */
+    #notification {
+      position:fixed; bottom:20px; right:20px;
+      background:#3e2723; color:#fff; padding:12px 20px;
+      border-radius:8px; display:none; z-index:2000;
+    }
+    #notification.show {display:block;}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar">
+    <a href="javascript:void(0)" onclick="showSection('home')">Home</a>
+    <a href="javascript:void(0)" onclick="showSection('menu')">Menu</a>
+    <a href="javascript:void(0)" onclick="showSection('about')">About</a>
+    <a href="javascript:void(0)" onclick="showSection('contact')">Contact</a>
+    <a href="javascript:void(0)" onclick="showSection('info')">Info</a>
+    <a href="javascript:void(0)" onclick="showSection('ordersummary')">Order Summary</a>
+    <a href="javascript:void(0)" onclick="showSection('finalbill')">Final Bill</a>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <h1>Welcome to Kapeling</h1>
+    <p>Experience coffee like never before.</p>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <div class="menu-grid">
+      <!-- Coffee -->
+      <div class="menu-card"><h3>☕ Espresso</h3><p>Strong and bold shot</p><p><b>Php 45</b></p><button onclick="order('Espresso',45)">Order</button></div>
+      <div class="menu-card"><h3>🥛 Latte</h3><p>Espresso with milk</p><p><b>Php 45</b></p><button onclick="order('Latte',45)">Order</button></div>
+      <div class="menu-card"><h3>🍫 Mocha</h3><p>Chocolate delight</p><p><b>Php 50</b></p><button onclick="order('Mocha',50)">Order</button></div>
+      <div class="menu-card"><h3>☕ Americano</h3><p>Espresso with hot water</p><p><b>Php 50</b></p><button onclick="order('Americano',50)">Order</button></div>
+      <div class="menu-card"><h3>🥥 Cappuccino</h3><p>Espresso with milk foam</p><p><b>Php 70</b></p><button onclick="order('Cappuccino',70)">Order</button></div>
+      <div class="menu-card"><h3>🍯 Caramel Macchiato</h3><p>Espresso with caramel drizzle</p><p><b>Php 70</b></p><button onclick="order('Caramel Macchiato',70)">Order</button></div>
+      <div class="menu-card"><h3>🍵 Matcha Latte</h3><p>Green tea with steamed milk</p><p><b>Php 75</b></p><button onclick="order('Matcha Latte',75)">Order</button></div>
+      <div class="menu-card"><h3>🧋 Cold Brew</h3><p>Slow-steeped smooth coffee</p><p><b>Php 75</b></p><button onclick="order('Cold Brew',75)">Order</button></div>
+      <div class="menu-card"><h3>❄️ Iced Coffee</h3><p>Chilled classic coffee</p><p><b>Php 75</b></p><button onclick="order('Iced Coffee',75)">Order</button></div>
+      <div class="menu-card"><h3>🍫 Iced Mocha</h3><p>Chilled mocha with ice</p><p><b>Php 75</b></p><button onclick="order('Iced Mocha',75)">Order</button></div>
+
+      <!-- Pastries -->
+      <div class="menu-card"><h3>🥐 Croissant</h3><p>Buttery and flaky</p><p><b>Php 89</b></p><button onclick="order('Croissant',89)">Order</button></div>
+      <div class="menu-card"><h3>🧁 Muffin</h3><p>Blueberry or chocolate</p><p><b>Php 89</b></p><button onclick="order('Muffin',89)">Order</button></div>
+      <div class="menu-card"><h3>🍪 Cookies</h3><p>Freshly baked</p><p><b>Php 90</b></p><button onclick="order('Cookies',90)">Order</button></div>
+      <div class="menu-card"><h3>🍰 Cheesecake</h3><p>Creamy and sweet</p><p><b>Php 90</b></p><button onclick="order('Cheesecake',90)">Order</button></div>
+      <div class="menu-card"><h3>🍩 Donut</h3><p>Glazed or filled</p><p><b>Php 96</b></p><button onclick="order('Donut',96)">Order</button></div>
+      <div class="menu-card"><h3>🥞 Pancakes</h3><p>With syrup and butter</p><p><b>Php 98</b></p><button onclick="order('Pancakes',98)">Order</button></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Us</h2>
+    <p>Kapeling is dedicated to serving the perfect brew with love and care.</p>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: arnulfoatun17@gmail.com</p>
+    <p>Phone: +639935138226</p>
+  </section>
+
+  <!-- Info -->
+  <section id="info">
+    <h2>More Info</h2>
+    <p>Visit us at our flagship store or order online anytime, anywhere.</p>
+  </section>
+
+  <!-- Order Summary -->
+  <section id="ordersummary">
+    <h2>Your Order</h2>
+    <ul id="order-list"></ul>
+    <p id="total">Total: Php 0.00</p>
+    <select id="payment">
+      <option value="Cash">Cash</option>
+      <option value="Card">Card</option>
+      <option value="E-Wallet">E-Wallet</option>
+    </select>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <!-- Final Bill -->
+  <section id="finalbill">
+    <div class="bill-box">
+      <h2>Final Bill</h2>
+      <p id="bill-details">No order placed yet.</p>
+      <button onclick="showSection('home')">Back to Home</button>
+    </div>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification"></div>
+
+  <script>
+    let orders = [], total = 0;
+
+    function showSection(id){
+      document.querySelectorAll("section").forEach(sec=>sec.style.display="none");
+      document.getElementById(id).style.display="flex";
+    }
+
+    function showNotification(msg){
+      const note=document.getElementById('notification');
+      note.textContent=msg; note.classList.add('show');
+      setTimeout(()=>note.classList.remove('show'),2500);
+    }
+
+    function order(item,price){
+      orders.push({name:item,price:price});
+      total+=price;
+      showNotification("🛒 Added: "+item);
+      updateOrderSummary();
+    }
+
+    function updateOrderSummary(){
+      const list=document.getElementById('order-list');
+      list.innerHTML="";
+      orders.forEach((o,i)=>{
+        const li=document.createElement("li");
+        li.innerHTML = (i+1)+". "+o.name+" - Php "+o.price.toFixed(2) +
+          " <button class='remove-btn' onclick='removeOrder("+i+")'>❌ Cancel</button>";
+        list.appendChild(li);
+      });
+      document.getElementById('total').textContent="Total: Php "+total.toFixed(2);
+    }
+
+    function removeOrder(index){
+      total -= orders[index].price;
+      orders.splice(index,1);
+      updateOrderSummary();
+      showNotification("❌ Item removed");
+    }
+
+    function checkout(){
+      const payment=document.getElementById('payment').value;
+      if(orders.length===0){
+        showNotification("⚠️ Your order is empty!");
+        return;
+      }
+      let details="<b>Items Ordered:</b><br>";
+      orders.forEach((o,i)=>{details+=(i+1)+". "+o.name+" - Php "+o.price.toFixed(2)+"<br>";});
+      details+="<br><b>Total:</b> Php "+total.toFixed(2);
+      details+="<br><b>Payment:</b> "+payment;
+      document.getElementById('bill-details').innerHTML=details;
+      showNotification("✅ Paid Php "+total.toFixed(2)+" via "+payment);
+      orders=[]; total=0; updateOrderSummary();
+      showSection('finalbill');
+    }
+
+    showSection('home'); // start at home
+  </script>
+</body>
+</html>
